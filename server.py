@@ -595,8 +595,8 @@ def sun_graph(award:str,year):
 def load_wagers(match:str,user=Depends(verify_jwt_token)):
 
         if match=='current':
-            match="Match 70"
-            match_data=schedf.loc[pd.Timestamp.now(tz='Asia/Kolkata'):].iloc[0]
+            #match="Match 70"
+            match_data=schedf.loc[:pd.Timestamp.now(tz='Asia/Kolkata')].iloc[-1]
             match=match_data['Match Number']
         else:
             match_data=schedf[schedf['Match Number']==match.replace('_',' ')].iloc[0]

@@ -292,7 +292,7 @@ export function BettingArena() {
         setTableRows(table_rows||[])
         setMatchNo(bets.Match_No.replace(' ','_'))
         const matcharr=Array.from({ length: 70 }, (_, index) => `Match_${index+1}`)
-        matcharr.push("Qualifier 1","Eliminator","Qualifier 2","Final")
+        matcharr.push("Qualifier_1","Eliminator","Qualifier_2","Final")
         setSequence(matcharr)
 
       })();}

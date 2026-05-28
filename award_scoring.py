@@ -11,8 +11,10 @@ def get_bet_score(cancel, multiplier, success, bet):
 
 def get_bet_metrics(p, metric, df):
     result = Counter()
+    #print(p,metric,df)
     for d in df[f'{p}_{metric}']:
-        cleaned = {k: (0 if pd.isna(v) else v)for k, v in d.items()}
+        print(d)
+        cleaned = {p: (0 if pd.isna(d) else d)}
         result.update(cleaned)
 
     return dict(result)

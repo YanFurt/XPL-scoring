@@ -409,7 +409,7 @@ def dots_df(year):
     return return_df.to_dict(orient='records')
 
 #Star Striker table
-@app.post('/{year:str}/awards/StrikeRate')
+@app.post('/{year:str}/awards/Strike_Rate')
 def sr_df(year):
     
     matches_df = pd.DataFrame([d for d in match_2026.find({})]).set_index('_id')
@@ -418,14 +418,14 @@ def sr_df(year):
     participants = ['Alex','Jinto','Nihaar','Sayak','Swatantra','Yannick','Yatharth']
     awards_df = pd.DataFrame(index = participants)
     for p in participants:
-        awards_df.loc[p,'StrikeRate'] = 100*get_valid_metric(p,'Runs', matches_df)/get_valid_metric(p,'Balls_Faced', matches_df) if get_valid_metric(p,'Balls_Faced',matches_df)!=0 else 0
+        awards_df.loc[p,'Strike_Rate'] = 100*get_valid_metric(p,'Runs', matches_df)/get_valid_metric(p,'Balls_Faced', matches_df) if get_valid_metric(p,'Balls_Faced',matches_df)!=0 else 0
         awards_df.loc[p,'Total Matches'] = overall_matches_df[p]
     awards_df = awards_df.reset_index(names='Team')
-    return_df = awards_df[['Team','StrikeRate','Total Matches']].sort_values(by=['StrikeRate','Total Matches'],ascending=[False, True])
+    return_df = awards_df[['Team','Strike_Rate','Total Matches']].sort_values(by=['Strike_Rate','Total Matches'],ascending=[False, True])
     return return_df.to_dict(orient='records')
 
 #Control in Chaos table
-@app.post('/{year:str}/awards/EconomyRate')
+@app.post('/{year:str}/awards/Economy_Rate')
 def er_df(year):
     
     matches_df = pd.DataFrame([d for d in match_2026.find({})]).set_index('_id')
@@ -434,18 +434,18 @@ def er_df(year):
     participants = ['Alex','Jinto','Nihaar','Sayak','Swatantra','Yannick','Yatharth']
     awards_df = pd.DataFrame(index = participants)
     for p in participants:
-        awards_df.loc[p,'EconomyRate'] = 6*get_valid_metric(p,'Runs_Conceded', matches_df)/get_valid_metric(p,'Balls_Bowled', matches_df) if get_valid_metric(p,'Balls_Bowled',matches_df)!=0 else 0
+        awards_df.loc[p,'Economy_Rate'] = 6*get_valid_metric(p,'Runs_Conceded', matches_df)/get_valid_metric(p,'Balls_Bowled', matches_df) if get_valid_metric(p,'Balls_Bowled',matches_df)!=0 else 0
         awards_df.loc[p,'Total Matches'] = overall_matches_df[p]
     awards_df = awards_df.reset_index(names='Team')
-    return_df = awards_df[['Team','EconomyRate','Total Matches']].sort_values(by=['EconomyRate','Total Matches'],ascending=[True, True])
+    return_df = awards_df[['Team','Economy_Rate','Total Matches']].sort_values(by=['Economy_Rate','Total Matches'],ascending=[True, True])
     return return_df.to_dict(orient='records')
 
 #Sold player by base points
 @app.post('/{year:str}/stats/SoldPlayerStats')
 def sold_df(year):
     
-    df=pd.DataFrame(overall_2026.find({},{'Player':1,'Team':1,'IPL_Team':1,'Total_Points':1}).to_list())
-    df.rename(columns={'Total_Points':"Base Total","IPL_Team":"IPL Team"},inplace=True)
+    df=pd.DataFrame(overall_2026.find({},{'Player':1,'Team':1,'IPL_Team':1,'Valid_Points':1}).to_list())
+    df.rename(columns={'Valid_Points':"Base Total","IPL_Team":"IPL Team"},inplace=True)
     return_df = df[(df['Team'].isin(players.keys()))].groupby(['Player','IPL Team','Team'])['Base Total'].sum().to_frame().\
                 sort_values(by=['Base Total','Player'],ascending=[False,True]).reset_index()
     return return_df.to_dict(orient='records')
@@ -469,7 +469,7 @@ def team_player_df(team,year):
                          'Appearance Points','Batting Points','Bowling Points','Fielding Points','Total Points',
                          'Total Matches','C Matches','VC Matches','Points per Match']]
     return_df['Points per Match'] = return_df['Points per Match'].astype('float').round(2)
-    return_df = return_df.sort_values(by=['Total Points','Player'],ascending=[False,True])
+    return_df = return_df.sort_values(by=['Points per Match','Player'],ascending=[False,True])
     return return_df.to_dict(orient='records')
 
 #Highest value for money players
@@ -539,7 +539,7 @@ def pie_graph(team:str,year):
 def sun_graph(award:str,year):
     df = load_db(overall_2026)[0]
     df=df[(df['Team'].isin(participants_2026))]
-    if award not in ['StrikeRate','EconomyRate']:
+    if award not in ['Strike_Rate','Economy_Rate']:
         df=df.rename(columns={'Valid Points':'Fantasy','POM Awards':'POTM'})
         multipliers={'Wickets':20,'Catches':8,'Sixes':2}
         #awardmap={'Fantasy'}
@@ -561,7 +561,7 @@ def sun_graph(award:str,year):
             values.append(int(j[award]))
         return {'labels':labels,'values':values,'parents':parents}
     else:
-        mapaw={'StrikeRate':('Runs','Balls Faced',100),'EconomyRate':('Runs Conceded','Balls Bowled',6)}
+        mapaw={'Strike_Rate':('Runs','Balls Faced',100),'Economy_Rate':('Runs Conceded','Balls Bowled',6)}
         col1,col2,multiplier=mapaw[award]
         df[award]=df[col1]*multiplier/df[col2]
         def weighted_avg(group,award,col1,col2):

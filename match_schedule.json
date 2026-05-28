@@ -501,7 +501,21 @@
   "start_time": "2026-05-27 19:30",
   "venue": "New Chandigarh",
   "slug": "rajasthan-royals-vs-sunrisers-hyderabad-eliminator-1535463",
-  "Match Number": "Eliminator"}
+  "Match Number": "Eliminator"},
+  "1535464": {"title": "Q2",
+  "home_team": "GT",
+  "away_team": "RR",
+  "start_time": "2026-05-29 19:30",
+  "venue": "New Chandigarh",
+  "slug": "gujarat-titans-vs-rajasthan-royals-qualifier-2-1535464",
+  "Match Number": "Qualifier 2"},
+  "1535465": {"title": "Final",
+  "home_team": "RCB",
+  "away_team": "RR",
+  "start_time": "2026-05-31 19:30",
+  "venue": "Ahmedabad",
+  "slug": "royal-challengers-bengaluru-vs-tba-final-1535465",
+  "Match Number": "Final"}
 
 
 

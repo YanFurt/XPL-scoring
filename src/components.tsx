@@ -140,7 +140,7 @@ function BasicTable({rows}) {
           <TableHead>
             <TableRow>
               <TableCell>Team</TableCell>
-              <TableCell align="center">{colname}</TableCell>
+              <TableCell align="center">{colname.replace('_',' ')}</TableCell>
               <TableCell align="right">Matches</TableCell>
             </TableRow>
           </TableHead>
@@ -151,7 +151,7 @@ function BasicTable({rows}) {
                 sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
               >
                 <TableCell align="left">{row.Team}</TableCell>
-                <TableCell align="center">{['EconomyRate','StrikeRate'].includes(cols[1])?row[cols[1]].toFixed(2):row[cols[1]]}</TableCell>
+                <TableCell align="center">{['Economy_Rate','Strike_Rate'].includes(cols[1])?row[cols[1]].toFixed(2):row[cols[1]]}</TableCell>
                 <TableCell align="center">{row[cols[2]]}</TableCell>
               </TableRow>
             ))}
@@ -218,7 +218,7 @@ export function PointsTable  () {
 export const Navbar =({user,updater,year,yearupdater})=>{
   //const [time,setTime] = useState('Last updated: -')
    //const arr = ['Spartan Warriors', 'Merciless Strikers','Fireballs','Trailblazers','Knight Riders','Invincibles','Storm Troopers']
-   const awards = ['Runs', 'Wickets', 'Dots','Sixes','Catches','Fantasy','Betting','POTM','StrikeRate','EconomyRate']
+   const awards = ['Runs', 'Wickets', 'Dots','Sixes','Catches','Fantasy','Betting','POTM','Strike_Rate','Economy_Rate']
    const misc = ['Sold Player Stats', 'Unsold Player Stats','MVPs','Player Status']
    
    const navigate=useNavigate() 
@@ -245,7 +245,7 @@ export const Navbar =({user,updater,year,yearupdater})=>{
       <button className="dropbtn">Awards
       </button>
       <div className="dropdown-content">
-      {awards.map((a)=><NavLink key={a} className='Navlink' style={{ margin: 10 }} to={`/${year}/awards/${a}`}>{a}</NavLink>)}
+      {awards.map((a)=><NavLink key={a} className='Navlink' style={{ margin: 10 }} to={`/${year}/awards/${a}`}>{a.replace('_',' ')}</NavLink>)}
       </div>
     </div>
     <div className="dropdown">
@@ -388,7 +388,7 @@ export function AwardStat(){
     
      return   <div style={{ height: '100%', width: '100%' }}>
 
-      <h1 style={{textAlign:'center'}}>{award}</h1>
+      <h1 style={{textAlign:'center'}}>{award?.replace('_',' ')}</h1>
      <div style={{ display: 'flex',margin:'20px auto', justifyContent:'space-around'}}>
      <AwardTable rows={awrd} colname={award}></AwardTable>
      <Sunburst award={award}></Sunburst>

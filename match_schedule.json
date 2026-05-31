@@ -487,4 +487,37 @@
   "start_time": "2026-05-24 19:30",
   "venue": "Eden Gardens, Kolkata",
   "slug": "kolkata-knight-riders-vs-delhi-capitals-70th-match-1529313",
-  "Match Number": "Match 70"}}
+  "Match Number": "Match 70"},
+  "1535462": {"title": "Q1",
+  "home_team": "RCB",
+  "away_team": "GT",
+  "start_time": "2026-05-26 19:30",
+  "venue": "Dharamsala",
+  "slug": "royal-challengers-bengaluru-vs-gujarat-titans-qualifier-1-1535462",
+  "Match Number": "Qualifier 1"},
+  "1535463": {"title": "Eliminator",
+  "home_team": "SRH",
+  "away_team": "RR",
+  "start_time": "2026-05-27 19:30",
+  "venue": "New Chandigarh",
+  "slug": "rajasthan-royals-vs-sunrisers-hyderabad-eliminator-1535463",
+  "Match Number": "Eliminator"},
+  "1535464": {"title": "Q2",
+  "home_team": "GT",
+  "away_team": "RR",
+  "start_time": "2026-05-29 19:30",
+  "venue": "New Chandigarh",
+  "slug": "gujarat-titans-vs-rajasthan-royals-qualifier-2-1535464",
+  "Match Number": "Qualifier 2"},
+  "1535465": {"title": "Final",
+  "home_team": "RCB",
+  "away_team": "RR",
+  "start_time": "2026-05-31 19:30",
+  "venue": "Ahmedabad",
+  "slug": "royal-challengers-bengaluru-vs-tba-final-1535465",
+  "Match Number": "Final"}
+
+
+
+
+}

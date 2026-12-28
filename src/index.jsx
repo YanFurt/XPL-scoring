@@ -5,6 +5,7 @@ import {PointsTable,PlayerStat,AwardStat,Navbar,MiscStat, AuthForm} from './comp
 import './styles.css'
 import {BettingArena} from './bettingarena.jsx'
 import {SquadSelector} from './management.jsx'
+import {SquadRetainer} from './retention.jsx'
 //import { response } from 'express';
 
 const domNode = document.getElementById('root');
@@ -60,7 +61,7 @@ function Container() {
       <Route path='/:year/players/:name' element={<PlayerStat/>}></Route>
       <Route path='/:year/stats/:endpoint' element={<MiscStat/>}></Route>
       <Route path='/login' element={<AuthForm updater={setUserIn}/>}></Route>
-      <Route path='/manageteam' element={<SquadSelector/>}></Route>
+      <Route path='/manageteam' element={<SquadRetainer/>}></Route>
       <Route path='/betting' element={<BettingArena/>}></Route>
       <Route path="*" element={<Navigate to={`/${fetchyear}`} replace />} />
       

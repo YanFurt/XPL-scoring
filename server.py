@@ -63,7 +63,8 @@ users_2026=db_2026['Squad Audit Trail']
 bets=db_2026['Bets']
 match_2026 = db_2026['Matches']
 
-
+db_2027=client['XPL_2027']
+overall_2027=db_2027['Players']
 
     
 
@@ -195,6 +196,20 @@ async def update_team(request:Request,user=Depends(verify_jwt_token)):
     return 'Success'
 
 
+@app.post('/updateretentions')
+async def update_team(request:Request,user=Depends(verify_jwt_token)):
+    payload = await request.json()
+    old=set([i['_id'] for i in payload['old']])
+    new=set([i['_id'] for i in payload['new']])
+    out=old-new
+    price={1:14,2:13,3:12}
+    operations=[]
+    operations.append(UpdateMany(filter={"Sold_To_Past":user,"_id":{"$in":list(out)}},
+                    update={ "$set": { "Retained":False,"Sold_Price":0,"Sold_To":None }})) 
+    operations.append(UpdateMany(filter={"Sold_To_Past":user,"_id":{"$in":list(new)}},
+                        update={ "$set": { "Retained":True,"Sold_Price":price.get(len(new),0)*100,"Sold_To":user }}))      
+    overall_2027.bulk_write(requests=operations)
+    return 'Success'
 
 #Fantasy points table
 @app.post('/{year:str}/standings')
@@ -524,6 +539,12 @@ def my_squad(user=Depends(verify_jwt_token)):
     print(transfer_limits)
     return {"teamdata":df,'limits':transfer_limits}
 
+@app.post('/retentions')
+def my_squad(user=Depends(verify_jwt_token)):
+
+    df = overall_2027.find({"Sold_To_Past":user},{'_id':1,	'Player':1,	"Retained":1}).to_list()
+    print(df)
+    return {"teamdata":df}
 
 @app.post('/{year:str}/graph/{team}/pie')
 def pie_graph(team:str,year):

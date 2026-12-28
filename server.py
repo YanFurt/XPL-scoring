@@ -1,6 +1,6 @@
 from fastapi import FastAPI,  Body,Depends,Request,BackgroundTasks
 from dataclasses import dataclass
-import uuid,os
+import uuid,os,pytz
 import json,random
 import pandas as pd
 from fastapi.middleware.cors import CORSMiddleware
@@ -199,6 +199,13 @@ async def update_team(request:Request,user=Depends(verify_jwt_token)):
 @app.post('/updateretentions')
 async def update_team(request:Request,user=Depends(verify_jwt_token)):
     payload = await request.json()
+    ist = pytz.timezone("Asia/Kolkata")
+    now = datetime.now(ist)
+    deadline = ist.localize(datetime(2027, 1, 1, 0, 0, 0))
+
+    if now > deadline:
+        return 'Too Late'
+
     old=set([i['_id'] for i in payload['old']])
     new=set([i['_id'] for i in payload['new']])
     out=old-new

@@ -351,9 +351,8 @@ const handleSubmit = ()=>{
 const handleClose = ()=>{setOpen(false)}
 
 const handleConfirm = async ()=>{
-  if (!deadline){
-    setBenchlogs(['Deadline has passed'])
-  }
+  
+
   const status = await setTeamState(payload);
   if(status=='Success'){
     
@@ -362,12 +361,16 @@ const handleConfirm = async ()=>{
     setOriginalBench(bench)
     
     setBenchlogs(['Done'])
-
+    setOpen(false)
     setPayload()
+  }
+  else if (status=='Too Late'){
+    setBenchlogs(['Deadline passed'])
+    setOpen(false)
   }
   
 } 
- console.log(benchlogs)
+ 
 
 
   return (

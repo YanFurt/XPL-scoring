@@ -40,6 +40,42 @@ import {
 } from "@mui/material";
 import { gridColumnPositionsSelector } from "@mui/x-data-grid";
 
+import dayjs from 'dayjs'
+import utc from 'dayjs/plugin/utc'
+import timezone from 'dayjs/plugin/timezone'
+import {useTimer } from 'react-timer-hook';
+
+dayjs.extend(utc)
+dayjs.extend(timezone)
+
+
+function MyTimer({ expiryTimestamp,func }) {
+ 
+  const {
+    totalSeconds,
+    milliseconds,
+    seconds,
+    minutes,
+    hours,
+    days,
+    isRunning,
+    restart
+  } = useTimer({ expiryTimestamp, onExpire: () => func(true) });
+
+  useEffect(()=>{
+    restart(expiryTimestamp)
+  },[expiryTimestamp])
+  return (
+    <div style={{textAlign: 'center'}}>
+
+      <h3 style={{marginTop:'5px',marginBottom:'5px'}}>Deadline</h3>
+      <div style={{fontSize: '40px'}}>
+        <span>{((days*24+hours).toString()).padStart(2, '0')}</span>:<span>{minutes.toString().padStart(2, '0')}</span>:<span>{seconds.toString().padStart(2, '0')}</span>
+      </div>
+    </div>
+  );
+}
+
 function SortableElement({ player, containerId }) {
   const {
     setNodeRef,
@@ -197,9 +233,12 @@ export  function SquadRetainer() {
   const [benchlogs,setBenchlogs]=useState([])
   
   const [lookup,setLookup] = useState({})
-  
+  const [deadline,setDeadline]= useState(false)
   const [open,setOpen]=useState(false)
   const [payload,setPayload] = useState({in:[],out:[]})
+
+
+  const retdeadline = dayjs.tz('2027-01-01 00:00:00', "Asia/Kolkata").toDate();
   
 
   const sensors = useSensors(
@@ -312,8 +351,9 @@ const handleSubmit = ()=>{
 const handleClose = ()=>{setOpen(false)}
 
 const handleConfirm = async ()=>{
-  setOpen(false);
-  console.log(payload)
+  if (!deadline){
+    setBenchlogs(['Deadline has passed'])
+  }
   const status = await setTeamState(payload);
   if(status=='Success'){
     
@@ -332,6 +372,7 @@ const handleConfirm = async ()=>{
 
   return (
     <div>
+    {retdeadline&&<MyTimer expiryTimestamp={retdeadline} func={setDeadline}></MyTimer>}
     <DndContext
       sensors={sensors}
       collisionDetection={closestCenter}
@@ -399,7 +440,7 @@ const handleConfirm = async ()=>{
     <Button
             variant="contained"
             color="primary"
-            
+            disabled={deadline}
             onClick={handleSubmit}
           >
             Submit

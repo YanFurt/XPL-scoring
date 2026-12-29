@@ -212,9 +212,9 @@ async def update_team(request:Request,user=Depends(verify_jwt_token)):
     price={1:14,2:13,3:12}
     operations=[]
     operations.append(UpdateMany(filter={"Sold_To_Past":user,"_id":{"$in":list(out)}},
-                    update={ "$set": { "Retained":False,"Sold_Price":0,"Sold_To":None }})) 
+                    update={ "$set": { "Retained":False,"Sold_Price":0,"Sold_To":None,"Sold_Time":None }})) 
     operations.append(UpdateMany(filter={"Sold_To_Past":user,"_id":{"$in":list(new)}},
-                        update={ "$set": { "Retained":True,"Sold_Price":price.get(len(new),0)*100,"Sold_To":user }}))      
+                        update={ "$set": { "Retained":True,"Sold_Price":price.get(len(new),0)*100,"Sold_To":user,"Sold_Time":str(now) }}))      
     overall_2027.bulk_write(requests=operations)
     return 'Success'
 

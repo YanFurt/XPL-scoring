@@ -49,11 +49,6 @@ schedf=pd.DataFrame(match_schedule).T.reset_index().set_index('start_time')
 schedf['match_processed']=False
 schedf.index=pd.to_datetime(schedf.index).tz_localize('Asia/Kolkata')
 
-db_2025 = client['XPL_2025']
-overall_2025 = db_2025['Overall']
-live_status_2025 = db_2025['Live Status']
-players_2025=db_2025['Players']
-
 
 db_2026 = client['XPL_2026']
 overall_2026 = db_2026['Overall']
@@ -524,7 +519,11 @@ def status(year):
 def current_squad(year):
     
         
-    df = pd.DataFrame(overall_2026.find({'Team':{"$in":list(players.keys())}},{'Team':1,	'Player':1,	"IPL_Team":1,'Base_Matches':1,'Bench':1,'Captain':1,'Vice_Captain':1}).to_list())
+    df = pd.DataFrame(overall_2027.find({'Sold_To':{"$in":list(players.keys())}},{'Player':1,	'Sold_To':1}).to_list())
+    print(df.head())
+    df[['Bench','Captain','Vice_Captain']]=False
+    df['Team']=df['Sold_To']
+    print(len(df))
     df=df[['Team','Player','Bench','Captain','Vice_Captain']].sort_values(['Captain','Vice_Captain','Bench'],ascending=[False,False,True])
     df['Player'] = df['Player']+np.where(df['Bench'],' (B)','')+np.where(df['Captain'],' (C)','')+np.where(df['Vice_Captain'],' (VC)','')
     return_df = df.groupby(['Team'])['Player'].apply(list).apply(pd.Series).reset_index()
@@ -537,13 +536,18 @@ def current_squad(year):
 @app.post('/teamdata')
 def my_squad(user=Depends(verify_jwt_token)):
 
-    df = overall_2026.find({"Team":user},{'_id':1,	'Player':1,	"IPL_Team":1,'Team_Matches':1,'Bench':1,'Captain':1,'Vice_Captain':1}).to_list()
+    #df = overall_2027.find({"Team":user},{'_id':1,	'Player':1,	"IPL_Team":1,'Team_Matches':1,'Bench':1,'Captain':1,'Vice_Captain':1}).to_list()
     #print(df)
+    df = overall_2027.find({"Sold_To":user},{'_id':1,	'Player':1,	"IPL_Team":1,'Team_Matches':1,'Bench':1,'Captain':1,'Vice_Captain':1}).to_list()
+    for i in df:
+        i['Team_Matches']=14
+        i['Captain']=False
+        i['Vice_Captain']=False
     #df=df[['Player','Bench','Captain','Vice_Captain']]
     #return_df = return_df.reindex(sorted(df_filtered['Team'].unique()),axis=1)
-    lst = users_2026.find({'username':user}).to_list()[0]
-    transfer_limits={'transfers':5-len(lst['transfer_history']), 'cap':2-len(lst['c_change_history']),'vcap':2-len(lst['vc_change_history'])}
-    print(transfer_limits)
+    #lst = users_2026.find({'username':user}).to_list()[0]
+    #transfer_limits={'transfers':5-len(lst['transfer_history']), 'cap':2-len(lst['c_change_history']),'vcap':2-len(lst['vc_change_history'])}
+    transfer_limits={'transfers':5, 'cap':2,'vcap':2}
     return {"teamdata":df,'limits':transfer_limits}
 
 @app.post('/retentions')

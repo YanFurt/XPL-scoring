@@ -39,7 +39,7 @@ async function validate_session() {
 function Container() {
   const [userIn,setUserIn] = useState('')
   //const urlyear=window.location.href.split('/')[3]
-  const [fetchyear,setFetchYear] = useState(2026)
+  const [fetchyear,setFetchYear] = useState(2027)
 
  
   useEffect( ()=>{ 
@@ -61,7 +61,7 @@ function Container() {
       <Route path='/:year/players/:name' element={<PlayerStat/>}></Route>
       <Route path='/:year/stats/:endpoint' element={<MiscStat/>}></Route>
       <Route path='/login' element={<AuthForm updater={setUserIn}/>}></Route>
-      <Route path='/manageteam' element={<SquadRetainer/>}></Route>
+      <Route path='/manageteam' element={<SquadSelector/>}></Route>
       <Route path='/betting' element={<BettingArena/>}></Route>
       <Route path="*" element={<Navigate to={`/${fetchyear}`} replace />} />
       
